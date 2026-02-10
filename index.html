@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeMaster Pro | Teste de Digitação Profissional</title>
+    <meta
+      name="description"
+      content="Aprimore sua velocidade de digitação com o TypeMaster Pro. Um teste de digitação elegante, rápido e sofisticado em português."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient-glow"></div>
+
+    <header>
+      <div class="logo">
+        <span class="logo-icon">⌨️</span>
+        <h1>Type<span>Master</span></h1>
+      </div>
+      <div class="stats-header">
+        <div class="stat-item">
+          <span class="label">Tempo</span>
+          <span id="timer-display" class="value">60s</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">PPM</span>
+          <span id="wpm-display" class="value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="test-container" id="test-wrapper">
+        <div class="word-card">
+          <div id="words-display" class="words-line">
+            <!-- Words will be injected here -->
+            <div class="loading-words">Carregando palavras...</div>
+          </div>
+          <div class="input-area">
+            <input
+              type="text"
+              id="word-input"
+              autocomplete="off"
+              autofocus
+              placeholder="Comece a digitar aqui..."
+            />
+            <button id="restart-btn" title="Reiniciar Teste">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-modal" class="modal hidden">
+        <div class="modal-content glass">
+          <h2>Resultado do Teste</h2>
+          <div class="results-grid">
+            <div class="res-card">
+              <span class="res-label">Velocidade</span>
+              <span id="final-wpm" class="res-value">0</span>
+              <span class="res-unit">palavras por minuto</span>
+            </div>
+            <div class="res-card">
+              <span class="res-label">Precisão</span>
+              <span id="final-accuracy" class="res-value">0%</span>
+              <span class="res-unit">toques corretos</span>
+            </div>
+          </div>
+          <div class="detailed-stats">
+            <p>
+              Toques: <span id="keystrokes-stat">0</span> (<span class="correct"
+                >0</span
+              >
+              | <span class="incorrect">0</span>)
+            </p>
+            <p>
+              Palavras:
+              <span class="correct" id="correct-words-stat">0</span> corretas,
+              <span class="incorrect" id="wrong-words-stat">0</span> incorretas
+            </p>
+          </div>
+          <button id="modal-restart-btn">Tentar Novamente</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 TypeMaster Pro - Elevando sua produtividade</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
